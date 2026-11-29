@@ -1,0 +1,28 @@
+@use '_tools';
+
+.header{
+    background-color: #0d253f;
+    @include tools.flex-conf(row, space-between, center, 0, 0, 22px);
+    height: 10vh;
+    &__menu{
+        list-style: none;
+        @include tools.flex-conf(row, center, center, clamp(15px, 2vw, 40px), 0,0);
+        a{
+            text-decoration: none;
+            @include tools.letter-conf(clamp(1rem, 1.5vw, 1.4rem), 600, 0, rgb(240, 240, 240));
+            height: 100%;
+        }
+        &-img{
+            height: 4vh;
+        }
+
+    }
+
+    &__usuario{
+        height: 100%;
+        @include tools.letter-conf(1.5rem, 400, 0, tools.$color-secundario);
+        img{
+            height: 100%;
+        }
+    }
+}

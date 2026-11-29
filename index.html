@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMDB Guess movie</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/png" href="assest/image/favicon.png">
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+    <script src="js/functions.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    
+    <header class="header">
+        <ul class="header__menu">
+            <li><a href="#" ><img class="header__menu-img" src="assest/image/logo-guess-movie.png"></a></li>
+            <li><a href="https://www.themoviedb.org/?language=es">TMDB Api</a></li>
+            <li><a href="#">Ranking</a></li>
+            <li><a id="open-How-to-play" href="#">Como se juega</a></li>
+        </ul>
+        <a href="#" class="header__usuario"></a>
+    </header>
+
+    <main class="app">
+        <section class="game">
+                <div class="game__img">
+                    <img class="game__img-poster" src="assest/image/secundaria.png">
+
+                    <img id="error-img" class="game__img-poster-eleccion " src="assest/icons/error.png">
+                    <img id="acierto-img"  class="game__img-poster-eleccion " src="assest/icons/acierto.png">
+
+                    <button class="btn btn-points btn-points-star">
+                        1000pt
+                    </button>
+
+                    <button class="btn btn-points btn-points-life ">
+                        <img src="assest/icons/corazon-rojo.png"><img src="assest/icons/corazon-rojo.png"><img src="assest/icons/corazon-rojo.png">3 vidas
+                    </button>
+                </div>
+                <div class="game__clues">
+                    <button id="btn-clue-one" class="btn btn-clues ">Pista 1 &nbsp;&nbsp;&nbsp;-100pt</button>
+                    <button id="btn-clue-two" class="btn btn-clues">Pista 2 &nbsp;&nbsp;&nbsp;-100pt</button>
+                    <button id="btn-clue-three" class="btn btn-clues">Pista 3 &nbsp;&nbsp;&nbsp;-200pt</button>
+                    <button id="btn-clue-four" class="btn btn-clues">Pista 4 &nbsp;&nbsp;&nbsp;-200pt</button>
+                    <button id="btn-clue-five" class="btn btn-clues">Pista 5 &nbsp;&nbsp;&nbsp;-300pt</button>
+                </div>
+                <form class="game__input">
+                    <input id="guess-input" type="text" placeholder="&nbsp;&nbsp;Escribe el titulo de la pelicula" required>
+                    <div class="game__input-buttons">
+                        <button class="btn btn-input" type="submit">Adivinar</button>
+                        <button id="button-skip" class="btn btn-input btn-input-skip" type="button">Saltar<img src="assest/icons/corazon-rojo.png"><span>-1</span></button>
+                    </div>
+                </form>
+        </section>
+       
+        <aside class="ranking">
+                <button class="btn btn-ranking-close"><img src="assest/icons/equis.png"></button>
+                <button class="btn btn-ranking-open "><img src="assest/icons/mayorque.png"></button>
+                <h2>TU PARTIDA</h2>
+                <div class="ranking__score">
+                    <button class="btn btn-score btn-score-one">Puntos <span id="points1">0</span></button>
+                    <button class="btn btn-score btn-score-two">Racha <span id="racha">0 </span></button>
+                </div>
+                <div class="ranking__whatch">
+                    <p>RANKING</p>
+                    <a class="btn btn-all-ranking">Ver todo</a>
+                </div>
+                <div class="ranking__list">
+                    <button class="btn btn-ranking-list btn-ranking-list-first">
+                        <img src="assest/icons/medalla-de-oro.png">Javier Milei <span>29,300pt</span>
+                    </button>
+                    <button class="btn btn-ranking-list btn-ranking-list-second">
+                        <img src="assest/icons/segundo-premio.png">Kebin Balbuena <span>16,700pt</span>
+                    </button>
+                    <button class="btn btn-ranking-list btn-ranking-list-third">
+                        <img src="assest/icons/3er-lugar.png">Jose Pastor <span>15,100pt</span>
+                    </button>
+                    <button class="btn btn-ranking-list btn-ranking-list-your">
+                        <img src="">Tu <span id="points2">0pt</span>
+                    </button>
+                </div>
+        </aside>
+        
+        <dialog id="modal-game-over" class="dialog">
+            <div class="modal">
+                <img class="modal__cinta-img" src="assest/icons/cinta.png">
+                <h2 class="modal__title">Fin del juego</h2>
+                <div class="modal__points">
+                    <p>puntuacion final</p>
+                    <span id="final-points">1500</span>
+                </div>
+                <div class="modal__ranking-racha">
+                    <div class="modal__ranking-racha-tarjeta">
+                        <p>Racha</p>
+                        <span id="final-racha">7</span>
+                    </div>
+                    <div class="modal__ranking-racha-tarjeta">
+                        <p>Ranking</p>
+                        <span id="ranking">#7</span>
+                    </div>
+                </div>
+                <button class="btn modal__try-again"><img>Volver a Jugar</button>
+            </div>
+        </dialog>
+
+        <dialog id="modal-how-to-play" class="dialog dialog-how-to-play">
+            <div class="modal-how">
+                <button id="close-modal" class="btn"><img src="assest/icons/close.png"></button>
+                <img src="assest/image/como-se-juega.png">
+            </div>
+        </dialog>
+    </main>
+    <footer class="footer">
+            <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">
+                <img class="footer__logo" src="assest/image/blue_square_1-5bdc75aaebeb75dc7ae79426ddd9be3b2be1e342510f8202baf6bffa71d7f5c4.svg" alt="Logo de TMDB">
+            </a>
+            <p class="footer__text">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
+        
+  
+
+</body>
+</html>

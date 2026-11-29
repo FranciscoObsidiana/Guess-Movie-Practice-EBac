@@ -1,0 +1,28 @@
+@use '_tools';
+.footer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  background-color: #0d253f;
+
+  &__logo {
+    height: 18px;
+    width: auto;   
+    display: block;
+  }
+
+  &__text {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 0.85rem;
+    color: #9db4c8;
+    text-align: center;
+  }
+
+  @include tools.responsive("tablet"){
+    display: none;
+  }
+}

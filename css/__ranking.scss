@@ -1,0 +1,47 @@
+@use '_tools';
+
+.ranking{
+    width: 35%;
+    @include tools.flex-conf(column, center, flex-start, 10px, 20px, 20px);
+    border: 2px solid rgb(207, 207, 207);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+
+
+    h2{
+        @include tools.letter-conf(1.5rem, 800, 0,  #6b7c8a);
+    }
+
+    &__score{
+        @include tools.flex-conf(row,flex-start, flex-start, 10px, 0px, 0px);
+        width: 100%;
+    }
+
+    &__whatch{
+        @include tools.flex-conf(row,space-between, flex-start, 0px, 0px, 0px);
+        width: 100%;
+        @include tools.letter-conf(1.3rem, 800, 0,  #6b7c8a);
+    }
+    &__list{
+        @include tools.flex-conf(column,space-between, flex-start, 10px, 0px, 10px);
+        width: 100%;
+    }
+
+
+
+    @include tools.responsive("tablet"){
+        position: absolute;
+        width: 60%;
+        z-index: 10;
+        left: -800px;
+        background-color: white;
+
+        
+    }
+
+    @include tools.responsive("movil"){
+        width: 80%;
+        
+    }
+
+}

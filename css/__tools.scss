@@ -1,0 +1,45 @@
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+$color-main: #0d253f;
+$color-secundario: #01b4e4;
+$breakpointMovil: 500px;
+$breackpointTablet: 900px;
+
+@mixin responsive($dispositivo){
+    @if $dispositivo == "movil"{
+        @media (max-width: $breakpointMovil){
+            @content;
+        }
+    }
+    @else if $dispositivo == "tablet"{
+        @media (max-width: $breackpointTablet){
+            @content;
+        }
+    }
+}
+
+
+@mixin letter-conf($font-size, $weight, $spacing, $color){
+    font-family: "Source Sans 3", sans-serif;
+    font-size: $font-size;
+    font-weight: $weight;
+    letter-spacing: $spacing;
+    color: $color;
+}
+
+
+
+@mixin flex-conf($direccion, $jusContent, $aligItem, $gap, $margin, $padding){
+    display: flex;
+    flex-direction:$direccion;
+    justify-content: $jusContent;
+    align-items: $aligItem;
+    gap: $gap;
+    margin: $margin;
+    padding: $padding;
+}

@@ -1,0 +1,199 @@
+@use '_tools';
+
+
+.btn{
+    transition: all 0.3s ease;
+    cursor: pointer;
+    &:hover{
+        transform: translateY(-3px);
+    }
+
+    &-clues{
+        @include tools.letter-conf(1.2rem, 700, 0,tools.$color-secundario);
+        width: 100%;
+        background-color: white;
+        border: 2px solid tools.$color-secundario;
+        border-radius: 6px;
+        height: 20%;
+
+        @include tools.responsive("movil"){
+            height: 20%;
+        }
+
+
+        &--disable{
+            background-color: #eef2f5;
+            border: 2px solid #c5d0d8;
+            color: #7b8a97;
+        }
+    }
+
+    &-points{
+        @include tools.flex-conf(row, center, center, 5px, 0px, 5px 15px);
+        @include tools.letter-conf(1rem, 700, 0,  rgb(253, 253, 253));
+        height: 5vh;
+        background-color: white;
+        border: none ;
+        background-color: tools.$color-main;
+        border-radius: 40px;
+        width: auto;
+        color: #0a7ea0;
+        background-color: #e6f7fc;
+        img{
+            width: 20px;
+
+        }
+
+
+        &-life--damage{
+            background-color: #fdecea;
+            color: #c62828;
+            border: 2px solid rgba(229, 57, 53, 0.70);
+        }
+        &-star--damage{
+            background-color: #fdecea;
+            color: #c62828;
+            border: 2px solid rgba(229, 57, 53, 0.70);
+        }
+       
+    }
+
+    &-input{
+        @include tools.letter-conf(clamp(0.9rem, 1.4vw, 1.3rem), 450, 0,  rgb(253, 253, 253));
+        width: 50%;
+        height: 6vh;
+        background-color: white;
+        border: none ;
+        background-color: tools.$color-main;
+        border-radius: 40px;
+
+        &-skip{
+            @include tools.flex-conf(row, center, center, 0px, 0px, 0px 0px);
+            
+            img{
+            height: 100%;
+            padding: 10px;
+            }
+        }
+        
+
+        &--disable{
+            background-color: #c5d0d8;
+            color: #8a9aa8;
+        }
+    }
+
+    &-score{
+        width: 30%;
+        height: 14vh;
+        border: none;
+        border-radius: 10px;
+        @include tools.flex-conf(column, center, flex-start, 5pxpx, 0px, 0px 20px);
+       
+        
+        &-one{
+            background-color:#0d253f ;
+            color: #8fb4d0;
+            span{
+                @include tools.letter-conf(2rem, 700, 0,0);
+                color: white;
+            }
+            &--enable{
+                color: #4ade80;
+                span{
+                    color: #4ade80;
+                }
+                
+                border: 2px solid rgba(74, 222, 128, 0.55);
+            }
+        }
+        &-two{
+            background-color: #e6f7fc;
+            color: #0a7ea0;
+            border: 1px solid #b8e8f6;
+            span{
+                @include tools.letter-conf(2rem, 700, 0,0);
+                color: rgb(0, 0, 0);
+            }
+
+        }
+    }
+    
+    &-ranking-list{
+        width: 100%;
+        height: 10vh;
+        border: none;
+        @include tools.flex-conf(row,flex-start, center, 5px, 0px, 20px);
+        @include tools.letter-conf(clamp(0.9rem, 1.5vw, 1.5rem), 700, 0,black);
+        border-radius: 50px;
+        
+        img{
+            height: 100%;
+        }
+        span{
+             margin-left: auto;
+        }
+        &-first{
+          
+            background-color:rgba(245, 197, 66, 0.4) ;
+        }
+        &-second{
+           
+            background-color:rgba(201, 209, 216, 0.4) ;
+        }
+        &-third{
+           
+            background-color:rgba(217, 149, 90, 0.4) ;
+        }
+        &-your{
+           background-color:rgba(1, 180, 228, 0.4);
+        }
+
+
+    }
+    &-ranking-close{
+        display: none;
+
+
+        @include tools.responsive("tablet"){
+            display: block;
+            position: absolute;
+            top: 4vw;
+            right: 4vw;
+            width: 5vw;
+           background:  none;
+           border: none;
+            img{
+                width: 100%;
+            }
+        }
+    
+    }
+    &-ranking-open{
+        display: none;
+
+        
+        @include tools.responsive("tablet"){
+            display: block;
+            position: absolute;
+            top: 15vh;
+            left: 770px;
+            width: 7vw;
+            padding: 5px;
+            border: none;
+            border-radius: 0 10px 10px 0;
+            background-color: tools.$color-main;
+            img{
+                width: 100%;
+            }
+
+            
+        }
+         @include tools.responsive("movil"){
+            width: 10vw;
+        }
+    }
+
+
+    
+}

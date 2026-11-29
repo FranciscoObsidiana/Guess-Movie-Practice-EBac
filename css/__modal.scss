@@ -1,0 +1,125 @@
+
+@use '_tools';
+
+.dialog{
+    margin: auto;
+    width: 30%;
+    height: 80vh;
+    border: none;
+    background-color: #0d253f;
+    border-radius: 20px;
+
+    @include tools.responsive("tablet"){
+        width: 60%;
+    }
+    @include tools.responsive("movil"){
+        width: 80%;
+    }
+    
+    &-how-to-play{
+        width: 50%;
+        height:95vh;
+        
+    @include tools.responsive("tablet"){
+        width: 60%;
+    }
+    @include tools.responsive("movil"){
+        width: 80%;
+    }
+    }
+}
+
+.modal{
+    width: 100%;
+    height: 100%;
+    @include tools.flex-conf(column,flex-start, center, 10px, 0px, 7vh);
+    border: 1px solid rgba(1, 180, 228, 0.35);
+
+    &__cinta-img{
+        width: 6vw;
+        height: 12vh;
+        background-color: rgba(1, 180, 228, 0.15);
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    &__title{
+        @include tools.letter-conf(2rem, 600, 0,white);
+
+    }
+    &__points{
+        width: 100%;
+        height: 15vh;
+        @include tools.flex-conf(column,center, center, 0px, 0px, 4px);
+        border-radius: 20px;
+        background-color: rgba(255, 255, 255, 0.06);
+       
+        span{
+            
+            @include tools.letter-conf(2.5rem, 800, 0,#ffffff);
+        }
+        p{
+            @include tools.letter-conf(0.8rem, 600, 0,#9db4c8);
+        }
+    }
+
+    &__ranking-racha{
+        width: 100%;
+        @include tools.flex-conf(row,space-between, center, 10px, 0px, 0);
+
+        &-tarjeta{
+            @include tools.flex-conf(column,center, center, 0px, 0px, 5px);
+            background-color: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            width: 50%;
+
+            span{
+                
+                @include tools.letter-conf(2rem, 800, 0,#ffffff);
+            }
+            p{
+                @include tools.letter-conf(0.8rem, 600, 0,#9db4c8);
+            }
+        }
+    }
+
+    &__try-again{
+        margin-top:20px;
+        width: 100%;
+        height: 8vh;
+        border: none;
+        outline: none;
+        border-radius: 20px;
+        background-color: #01b4e4;
+        @include tools.letter-conf(1rem, 500, 0,#050505);
+    }
+}
+
+
+
+.modal-how{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    @include tools.flex-conf(column,flex-start, flex-end, 0px, 0px, 20px);
+    >img{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    button{
+        width: 8vw;
+        height: 8vh;
+        z-index: 3;
+        border: none;
+        background: none;
+        padding: 2px;
+        font: inherit;
+        color: inherit;
+        
+        img{
+            width: 100%;
+        }
+    }
+}

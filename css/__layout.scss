@@ -1,0 +1,9 @@
+@use '_tools';
+
+.app{
+    @include tools.flex-conf(row, flex-start, flex-start, 0px, 0, 0px);
+    width: 100%;
+    height: 85vh;
+
+    
+}
